@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="text-center">
+
+<h2>Face Login</h2>
+
+<img src="{{ url_for('video_feed') }}" width="600">
+
+<br><br>
+
+<h3 id="status">Scanning Face...</h3>
+
+</div>
+
+<script>
+
+function verifyFace(){
+
+fetch("/verify_face")
+
+.then(res=>res.json())
+
+.then(data=>{
+
+document.getElementById("status").innerText = data.status
+
+if(data.status==="VALID"){
+
+setTimeout(function(){
+
+window.location="/dashboard"
+
+},1000)
+
+}
+
+})
+
+}
+
+setInterval(verifyFace,1000)
+
+</script>
+
+<script>
+
+function stopCamera(){
+fetch("/stop_camera")
+}
+
+window.onbeforeunload = stopCamera
+
+</script>
+{% endblock %}

@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="text-center">
+
+<h2>Mark Attendance</h2>
+
+<br>
+
+<img src="{{ url_for('video_feed') }}" width="600">
+
+<br><br>
+
+<h3 id="status">Scanning Face...</h3>
+
+</div>
+
+<script>
+
+function verifyAttendance(){
+
+fetch("/verify_attendance")
+
+.then(res=>res.json())
+
+.then(data=>{
+
+document.getElementById("status").innerText = data.status
+
+if(data.status==="SUCCESS"){
+
+document.getElementById("status").innerText="Attendance Marked"
+
+setTimeout(function(){
+
+window.location="/attendance"
+
+},1500)
+
+}
+
+if(data.status==="ALREADY MARKED"){
+
+document.getElementById("status").innerText="Attendance Already Marked"
+
+}
+
+})
+
+}
+
+setInterval(verifyAttendance,1500)
+
+</script>
+
+{% endblock %}

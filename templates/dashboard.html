@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2>Dashboard</h2>
+
+<div class="row mt-4">
+
+<div class="col-md-6">
+
+<div class="card p-4 text-center">
+
+<h4>Mark Attendance</h4>
+
+<p>Verify face to mark attendance</p>
+<a href="/attendance_camera" class="btn btn-success">
+Mark Attendance
+</a>
+
+</div>
+
+</div>
+
+<div class="col-md-6">
+
+<div class="card p-4 text-center">
+
+<h4>View Attendance</h4>
+
+<p>See attendance records</p>
+
+<a href="/attendance" class="btn btn-dark">
+View Records
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+{% endblock %}
